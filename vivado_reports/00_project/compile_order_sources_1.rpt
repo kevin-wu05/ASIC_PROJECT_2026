@@ -1,0 +1,21 @@
+Source compile order for 'synthesis' with fileset 'sources_1' in source management mode 'DisplayOnly':
+Index  File Name            Used_In      File_Type  Library         Ngc Wrapper  Full Path Name
+-----  -------------------  -----------  ---------  --------------  -----------  -------------------------------------------------
+1      debounce_onepulse.v  Synth & Sim  Verilog    xil_defaultlib  No           D:/ASIC/ASIC_PROJECT_2026/rtl/debounce_onepulse.v
+2      history_avg3.v       Synth & Sim  Verilog    xil_defaultlib  No           D:/ASIC/ASIC_PROJECT_2026/rtl/history_avg3.v
+3      main_fsm.v           Synth & Sim  Verilog    xil_defaultlib  No           D:/ASIC/ASIC_PROJECT_2026/rtl/main_fsm.v
+4      reaction_fsm.v       Synth & Sim  Verilog    xil_defaultlib  No           D:/ASIC/ASIC_PROJECT_2026/rtl/reaction_fsm.v
+5      rng_lfsr.v           Synth & Sim  Verilog    xil_defaultlib  No           D:/ASIC/ASIC_PROJECT_2026/rtl/rng_lfsr.v
+6      seg_decode.v         Synth & Sim  Verilog    xil_defaultlib  No           D:/ASIC/ASIC_PROJECT_2026/rtl/seg_decode.v
+7      seg_mux_driver.v     Synth & Sim  Verilog    xil_defaultlib  No           D:/ASIC/ASIC_PROJECT_2026/rtl/seg_mux_driver.v
+8      tick_gen.v           Synth & Sim  Verilog    xil_defaultlib  No           D:/ASIC/ASIC_PROJECT_2026/rtl/tick_gen.v
+9      timer_ms.v           Synth & Sim  Verilog    xil_defaultlib  No           D:/ASIC/ASIC_PROJECT_2026/rtl/timer_ms.v
+10     vga_display.v        Synth & Sim  Verilog    xil_defaultlib  No           D:/ASIC/ASIC_PROJECT_2026/rtl/vga_display.v
+11     vga_timing.v         Synth & Sim  Verilog    xil_defaultlib  No           D:/ASIC/ASIC_PROJECT_2026/rtl/vga_timing.v
+12     basys3_top.v         Synth & Sim  Verilog    xil_defaultlib  No           D:/ASIC/ASIC_PROJECT_2026/rtl/basys3_top.v
+
+
+Missing instances for 'synthesis' with fileset 'sources_1':
+< empty >
+
+

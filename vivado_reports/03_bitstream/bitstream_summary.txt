@@ -1,0 +1,5 @@
+Bitstream files:
+  D:/ASIC/VIVADO_PROJECT/VIVADO_PROJECT.runs/impl_1/basys3_top.bit
+
+Debug probe files:
+

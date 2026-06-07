@@ -1,0 +1,46 @@
+flowchart LR
+    CLK["100 MHz<br/>Clock"]
+    BTN["BTNC/BTNU<br/>BTND"]
+    TOP["basys3_top<br/>板级顶层"]
+
+    subgraph CORE["主控内部模块"]
+        MAIN["main_fsm<br/>系统主控集成"]
+        TICK["tick_gen<br/>1 ms/扫描 tick"]
+        DEB["debounce_onepulse<br/>START/REACT 消抖"]
+        RNG["rng_lfsr<br/>随机等待值"]
+        TIMER["timer_ms<br/>毫秒计时"]
+        HIST["history_avg3<br/>有效成绩平均"]
+        FSM["reaction_fsm<br/>游戏规则和显示模式"]
+    end
+
+    subgraph DISP["显示子系统"]
+        SEG["七段译码<br/>动态扫描"]
+        VGAT["vga_timing<br/>640x480 时序"]
+        VGAD["vga_display<br/>文字和颜色"]
+    end
+
+    SEGOUT["seg/an/dp"]
+    VGA["VGA<br/>RGB/HS/VS"]
+    LED["LED 提示"]
+
+    CLK --> TOP
+    BTN --> TOP
+    TOP -->|"时钟/复位/按键"| MAIN
+    MAIN --> TICK
+    MAIN --> DEB
+    MAIN --> RNG
+    MAIN --> TIMER
+    MAIN --> HIST
+    TICK -->|"ms_tick"| FSM
+    DEB -->|"start/react pulse"| FSM
+    RNG -->|"random_wait_ms"| FSM
+    TIMER <-->|"timer value/control"| FSM
+    HIST <-->|"valid result/avg"| FSM
+    FSM -->|"显示模式/数值"| SEG
+    FSM --> VGAD
+    FSM --> LED
+    TOP --> VGAT
+    VGAT --> VGAD
+    SEG --> SEGOUT
+    VGAD --> VGA
+    VGAT --> VGA

@@ -1,0 +1,17 @@
+flowchart TB
+    IDLE["空闲状态<br/>VGA 启动提示"]
+    WAIT["随机等待<br/>500-5000 ms"]
+    PROMPT["提示出现<br/>计时器清零并使能"]
+    RESULT["结果显示<br/>数值或 FaiL"]
+    AVG["平均显示<br/>最近三次有效成绩"]
+    FAIL["失败路径<br/>提前、过快或超时"]
+
+    IDLE -->|"START 释放"| WAIT
+    WAIT -->|"等待到期"| PROMPT
+    PROMPT -->|"REACT 有效"| RESULT
+    RESULT -->|"START 释放"| AVG
+    AVG -->|"START 释放，下一轮"| WAIT
+
+    WAIT -->|"提前 REACT"| FAIL
+    PROMPT -->|"<100 ms 或 >5000 ms"| FAIL
+    FAIL -->|"显示失败"| RESULT

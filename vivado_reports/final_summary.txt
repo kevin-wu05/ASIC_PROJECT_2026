@@ -1,0 +1,11 @@
+Vivado non-simulation full flow completed.
+Start time : 2026-06-07 01:30:06
+End time   : 2026-06-07 01:33:59
+Project    : D:/ASIC/VIVADO_PROJECT/VIVADO_PROJECT.xpr
+Part       : xc7a35tcpg236-1
+Top        : basys3_top
+Jobs       : 8
+Synthesis  : synth_design Complete!
+Impl       : write_bitstream Complete!
+Reports    : D:/ASIC/ASIC_PROJECT_2026/vivado_reports
+
